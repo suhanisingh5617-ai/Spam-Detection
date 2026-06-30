@@ -49,16 +49,16 @@ python app.py
 http://127.0.0.1:5000
 ```
 
-##  How it works
+##  How it Works
 
-1. `spam_dataset.csv` me labeled spam/ham messages hain.
-2. `train_model.py` TF-IDF se text ko numbers me convert karta hai, fir Naive Bayes classifier train karta hai.
-3. Trained model `model/` folder me `.pkl` files ke form me save hota hai.
-4. `app.py` Flask server chalata hai jo user ka message le kar prediction deta hai.
-5. UI white background pe hai with halka spam-symbol watermark pattern (🚫 ⚠ ✉ SPAM) tiled background me — professional look ke liye.
+1. `spam_dataset.csv` contains 5,572 real labeled spam/ham SMS messages.
+2. `train_model.py` converts text to numbers using TF-IDF, then trains a Naive Bayes classifier.
+3. Trained model is saved as `.pkl` files inside the `model/` folder.
+4. `app.py` runs the Flask server which takes user input and returns a prediction.
+5. UI has a white background with a tiled spam-symbol watermark pattern (🚫 ⚠ ✉ SPAM) for a professional look.
 
-##  Customize
+ ## Customize
 
-- Apna khud ka dataset use karna ho to `dataset/spam_dataset.csv` replace kar do (same `label,message` format rakhna — label = spam/ham).
-- Watermark text/symbols change karne ke liye `templates/index.html` me `.watermark-row` divs edit karo.
-- Colors/fonts change karne ke liye `static/css/style.css` ke `:root` variables edit karo.
+- To use your own dataset, replace `dataset/spam_dataset.csv` (keep the same `label,message` format — label = spam/ham).
+- To change watermark text/symbols, edit the `.watermark-row` divs inside `templates/index.html`.
+- To change colors or fonts, edit the `:root` variables in `static/css/style.css`.
