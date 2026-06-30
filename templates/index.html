@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spam Message Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Watermark layer: repeated spam-related symbols filling background -->
+<div class="watermark-layer" aria-hidden="true">
+  <div class="watermark-row">🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉</div>
+  <div class="watermark-row">⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM</div>
+  <div class="watermark-row">✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠</div>
+  <div class="watermark-row">🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉</div>
+  <div class="watermark-row">⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM</div>
+  <div class="watermark-row">✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠</div>
+  <div class="watermark-row">🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉</div>
+  <div class="watermark-row">⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM</div>
+  <div class="watermark-row">✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠</div>
+  <div class="watermark-row">🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉ 🚫 SPAM ⚠ ✉</div>
+</div>
+
+<div class="container">
+
+  <header class="task-header">
+    <span class="task-tag">Task — 02</span>
+    <h1>Spam Message Detection</h1>
+    <p class="subtitle">Enter a message below and the AI model will predict whether it's Spam or Not Spam, using TF-IDF vectorization &amp; a Naive Bayes classifier.</p>
+  </header>
+
+  <main class="card">
+    <form method="POST" action="/">
+      <label for="message">Your Message</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
+        placeholder="Type or paste a message here... e.g. 'Congratulations! You have won a free prize, click here to claim now!'"
+        required
+      >{{ user_message }}</textarea>
+
+      <button type="submit" class="btn-predict">
+        <span>Check Message</span>
+      </button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box {{ 'result-spam' if prediction == 'Spam' else 'result-ham' }}">
+      <div class="result-icon">
+        {% if prediction == 'Spam' %}🚫{% else %}✅{% endif %}
+      </div>
+      <div class="result-text">
+        <h2>{{ prediction }}</h2>
+        <p>Confidence: <strong>{{ confidence }}%</strong></p>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+
+  <footer class="task-footer">
+    <p>Built with Flask · scikit-learn · TF-IDF · Naive Bayes</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

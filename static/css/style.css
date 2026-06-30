@@ -1,0 +1,228 @@
+/* ==========================================================
+   Spam Message Detection — Stylesheet
+   White background with tiled spam-symbol watermark pattern
+   ========================================================== */
+
+:root {
+  --ink: #14151a;
+  --muted: #6b7280;
+  --line: #e7e7ec;
+  --accent: #5b5bf0;
+  --accent-dark: #3f3fd6;
+  --spam-red: #e5484d;
+  --ham-green: #1f9d55;
+  --card-shadow: 0 20px 50px rgba(20, 21, 26, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Watermark background layer ---------- */
+.watermark-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-12deg) scale(1.3);
+  opacity: 1;
+}
+
+.watermark-row {
+  white-space: nowrap;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: rgba(91, 91, 240, 0.06);
+  text-transform: uppercase;
+}
+
+.watermark-row:nth-child(even) {
+  color: rgba(229, 72, 77, 0.05);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+.task-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.task-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.task-header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(2px);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+textarea {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #fafafe;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(91, 91, 240, 0.12);
+  background: #fff;
+}
+
+.btn-predict {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 10px 24px rgba(91, 91, 240, 0.28);
+}
+
+.btn-predict:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(91, 91, 240, 0.35);
+}
+
+.btn-predict:active {
+  transform: translateY(0px);
+}
+
+/* ---------- Result box ---------- */
+.result-box {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.result-text h2 {
+  margin: 0 0 2px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+}
+
+.result-text p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.result-spam {
+  background: rgba(229, 72, 77, 0.06);
+  border-color: rgba(229, 72, 77, 0.25);
+}
+.result-spam .result-text h2 { color: var(--spam-red); }
+
+.result-ham {
+  background: rgba(31, 157, 85, 0.06);
+  border-color: rgba(31, 157, 85, 0.25);
+}
+.result-ham .result-text h2 { color: var(--ham-green); }
+
+/* ---------- Footer ---------- */
+.task-footer {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.task-footer p {
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .task-header h1 { font-size: 26px; }
+  .watermark-row { font-size: 20px; letter-spacing: 4px; }
+  .card { padding: 20px; }
+}
